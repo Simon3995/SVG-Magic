@@ -5,12 +5,13 @@ import SVGObject from "./SVGObject";
 
 export default class SVGMagicCardType extends SVGObject {
     protected background?: SVGBanner;
-    protected divElement?: SVGDiv;
+    protected typeText?: SVGDiv;
 
     constructor(parent: SVGElement, x: number, y: number, settings: CardSettings) {
         super(parent, x, y);
 
         this.buildBackground(settings);
+        this.buildTypeText(settings);
     }
 
     setColor(color: string): void {
@@ -23,8 +24,10 @@ export default class SVGMagicCardType extends SVGObject {
             -275, 54, 550, 52
         )
         this.setColor("#bbbbbb");
+    }
 
-        this.divElement = new SVGDiv(this.groupElement, `
+    private buildTypeText(settings: CardSettings): void {
+        this.typeText = new SVGDiv(this.groupElement, `
             <div class="type">${settings.type || "Card"}${settings.subtype ? " - " + settings.subtype : ""}</div>
         `, -260, 62, 520, 100);
     }
