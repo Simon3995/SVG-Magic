@@ -4,32 +4,28 @@ import SVGImage from "./SVGImage";
 import SVGMagicCard from "./SVGMagicCard";
 import SVGMagicCardBackground from "./SVGMagicCardBackground";
 import SVGMagicCardHeader from "./SVGMagicCardHeader";
-import SVGRect from "./SVGRect";
+import SVGMagicCardType from "./SVGMagicCardType";
 import SVGText from "./SVGText";
 
 export default class SVGMagicCreatureCard extends SVGMagicCard {
-    // protected readonly reference: SVGImage;
-    protected readonly type: SVGDiv;
+    protected readonly reference: SVGImage;
     protected readonly description: SVGDiv;
     protected readonly stats: SVGText;
     protected readonly credit: SVGDiv;
 
     protected header: SVGMagicCardHeader;
     protected background: SVGMagicCardBackground;
+    protected type: SVGMagicCardType;
 
     constructor (parent: SVGElement, x: number, y: number, settings: CardSettings) {
         super(parent, x, y);
         
         this.background = new SVGMagicCardBackground(this.groupElement, 0, 0, settings);
         this.header = new SVGMagicCardHeader(this.groupElement, 0, 0, settings);
+        this.type = new SVGMagicCardType(this.groupElement, 0, 0, settings);
 
-        // this.reference = new SVGImage(this.groupElement, "/assets/dina_soul_steeper.jpg", -315, -440, 630, 880);
-        // this.reference.setOpacity(0.4);
-
-        // type
-        this.type = new SVGDiv(this.groupElement, `
-            <div class="type">${settings.type || "Card"}${settings.subtype ? " - " + settings.subtype : ""}</div>
-        `, -260, 62, 520, 100);
+        this.reference = new SVGImage(this.groupElement, "/assets/dina_soul_steeper.jpg", -315, -440, 630, 880);
+        this.reference.setOpacity(0);
 
         // description
         let box: Rect = [-260, 120, 520, 280];
