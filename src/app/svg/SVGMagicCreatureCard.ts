@@ -1,22 +1,19 @@
 import { CardSettings, Rect } from "../util/types";
-import SVGDiv from "./SVGDiv";
-import SVGImage from "./SVGImage";
 import SVGMagicCard from "./SVGMagicCard";
 import SVGMagicCardBackground from "./SVGMagicCardBackground";
+import SVGMagicCardCredits from "./SVGMagicCardCredits";
 import SVGMagicCardDescription from "./SVGMagicCardDescription";
 import SVGMagicCardHeader from "./SVGMagicCardHeader";
+import SVGMagicCardStats from "./SVGMagicCardStats";
 import SVGMagicCardType from "./SVGMagicCardType";
-import SVGText from "./SVGText";
 
 export default class SVGMagicCreatureCard extends SVGMagicCard {
-    protected readonly reference: SVGImage;
-    protected readonly stats: SVGText;
-    protected readonly credit: SVGDiv;
-
     protected header: SVGMagicCardHeader;
     protected background: SVGMagicCardBackground;
     protected type: SVGMagicCardType;
     protected description: SVGMagicCardDescription;
+    protected stats: SVGMagicCardStats;
+    protected credits: SVGMagicCardCredits;
 
     constructor (parent: SVGElement, x: number, y: number, settings: CardSettings) {
         super(parent, x, y);
@@ -25,16 +22,10 @@ export default class SVGMagicCreatureCard extends SVGMagicCard {
         this.header = new SVGMagicCardHeader(this.groupElement, 0, 0, settings);
         this.type = new SVGMagicCardType(this.groupElement, 0, 0, settings);
         this.description = new SVGMagicCardDescription(this.groupElement, 0, 0, settings);
+        this.stats = new SVGMagicCardStats(this.groupElement, 0, 0, settings);
+        this.credits = new SVGMagicCardCredits(this.groupElement, 0, 0, settings);
 
-        this.reference = new SVGImage(this.groupElement, "/assets/dina_soul_steeper.jpg", -315, -440, 630, 880);
-        this.reference.setOpacity(0);
-
-        // power/toughness
-        this.stats = new SVGText(this.groupElement, settings.stats || "", 210, 380, 32);
-
-        // card credits
-        this.credit = new SVGDiv(this.groupElement, `
-            <p class="credit">${settings.credits || "A custom SVGMagicCard"}</p>
-        `, -275, 390, 520, 280);
+        // this.reference = new SVGImage(this.groupElement, "/assets/dina_soul_steeper.jpg", -315, -440, 630, 880);
+        // this.reference.setOpacity(0);
     }
 }
