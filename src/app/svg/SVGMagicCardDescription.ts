@@ -21,7 +21,7 @@ export default class SVGMagicCardDescription extends SVGObject {
     private buildBackground(settings: CardSettings): void {
         this.background = new SVGRect(
             this.groupElement,
-            -275, 54, 550, 52
+            -270, 112, 542, 271
         )
         this.setColor("#bbbbbb");
     }

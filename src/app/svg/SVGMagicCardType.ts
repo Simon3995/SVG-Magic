@@ -10,7 +10,7 @@ export default class SVGMagicCardType extends SVGObject {
     constructor(parent: SVGElement, x: number, y: number, settings: CardSettings) {
         super(parent, x, y);
 
-        this.buildBackground(settings);
+        this.buildBackground();
         this.buildTypeText(settings);
     }
 
@@ -18,7 +18,7 @@ export default class SVGMagicCardType extends SVGObject {
         this.background?.setColor(color);
     }
 
-    private buildBackground(settings: CardSettings): void {
+    private buildBackground(): void {
         this.background = new SVGBanner(
             this.groupElement,
             -275, 54, 550, 52
