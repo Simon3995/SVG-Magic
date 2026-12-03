@@ -1,4 +1,4 @@
-import { CardSettings, Rect } from "../util/types";
+import { CardSettings } from "../util/types";
 import SVGMagicCard from "./SVGMagicCard";
 import SVGMagicCardBackground from "./SVGMagicCardBackground";
 import SVGMagicCardCredits from "./SVGMagicCardCredits";
