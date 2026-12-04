@@ -38,9 +38,7 @@ export default class SVGObject {
 	}
 
 	delete(): void {
-		if (this.groupElement && this.groupElement.parentNode) {
-			this.groupElement.parentNode.removeChild(this.groupElement);
-		}
+		this.groupElement.remove();
 	}
 
 	applyTransform(): void {
