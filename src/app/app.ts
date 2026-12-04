@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const mtgCard = new SVGMagicCreatureCard(svgCanvas, 0, 0, {
 		title: "Jorf Leafmaster, Battle Mage",
 		cost: `${sym('2')}${sym('r')}${sym('g')}`,
+		imageSrc: "/assets/test.jpg",
 		type: "Creature",
 		subtype: "Elf",
 		stats: "2/2",
@@ -29,5 +30,5 @@ document.addEventListener("DOMContentLoaded", () => {
 		flavorText: `"When the undead army of Grothlox attacked, we had to be quick!" - Jorf Leafmaster`,
 		credits: "Bedacht door Els (Niet stelen a.u.b.)",
     });
-    mtgCard.rotate(20);
+	mtgCard.rotate(20);
 });
