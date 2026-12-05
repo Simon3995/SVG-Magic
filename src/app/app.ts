@@ -14,8 +14,8 @@ export class App {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-	const svgCanvas = document.querySelector<SVGElement>('#canvas')!;
-	const mtgCard = new SVGMagicCreatureCard(svgCanvas, 0, 0, {
+	const canvas = document.querySelector<SVGElement>('#canvas')!;
+	const mtgCard = new SVGMagicCreatureCard(canvas, 0, 0, {
 		title: 'Jorf Leafmaster, Battle Mage',
 		cost: `${sym('2')}${sym('r')}${sym('g')}`,
 		imageSrc: '/assets/test.jpg',
