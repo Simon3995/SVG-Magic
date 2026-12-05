@@ -12,6 +12,6 @@ export default class SVGMagicCardImage extends SVGObject {
 	}
 
 	buildImage(settings: CardSettings): void {
-		this.image = new SVGImage(this.groupElement, settings.imageSrc, -270, -340, 540, 385);
+		this.image = new SVGImage(this.groupElement, settings.imageSrc || '', -270, -340, 540, 385);
 	}
 }

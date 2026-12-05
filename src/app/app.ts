@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import SVGMagicCreatureCard from './svg/SVGMagicCreatureCard';
 import { sym } from './util/symbols';
+import SVGMagicInstantCard from './svg/SVGMagicInstantCard';
 
 @Component({
 	imports: [RouterOutlet],
@@ -15,7 +16,7 @@ export class App {
 
 document.addEventListener('DOMContentLoaded', () => {
 	const canvas = document.querySelector<SVGElement>('#canvas')!;
-	const mtgCard = new SVGMagicCreatureCard(canvas, 0, 0, {
+	const creature = new SVGMagicCreatureCard(canvas, 0, 0, {
 		title: 'Jorf Leafmaster, Battle Mage',
 		cost: `${sym('2')}${sym('r')}${sym('g')}`,
 		imageSrc: '/assets/test.jpg',
@@ -30,5 +31,19 @@ document.addEventListener('DOMContentLoaded', () => {
 		flavorText: `"When the undead army of Grothlox attacked, we had to be quick!" - Jorf Leafmaster`,
 		credits: 'Bedacht door Els (Niet stelen a.u.b.)',
 	});
-	mtgCard.rotate(20);
+	creature.rotate(20);
+
+	const instant = new SVGMagicInstantCard(canvas, 0, 0, {
+		title: 'Slap in the Face',
+		cost: `${sym('2')}${sym('u')}`,
+		imageSrc: '/assets/test.jpg',
+		type: 'Instant',
+		description: `
+			<p>Target player loses the game.
+		`,
+		flavorText: "Aw fuck, I can't believe you've done this.",
+		credits: 'A cool card made by Simon',
+	});
+
+	instant.move(800, 0);
 });
