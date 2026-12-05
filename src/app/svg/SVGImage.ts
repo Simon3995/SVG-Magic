@@ -17,15 +17,6 @@ export default class SVGImage extends SVGObject {
 	loadImage(src: string): void {
 		const img = new Image();
 		img.src = src;
-		// img.onload = () => {
-		//     // TODO: is this width height stuff necessary?
-		//     if (!this.imgElement.getAttribute('width')) {
-		//         this.imgElement.setAttribute('width', img.width.toString())
-		//     }
-		//     if (!this.imgElement.getAttribute('height')) {
-		//         this.imgElement.setAttribute('height', img.height.toString());
-		//     }
-		// }
 	}
 
 	setWidth(width: number): void {
