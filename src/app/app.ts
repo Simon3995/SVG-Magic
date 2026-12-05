@@ -16,6 +16,7 @@ export class App {
 
 document.addEventListener('DOMContentLoaded', () => {
 	const canvas = document.querySelector<SVGElement>('#canvas')!;
+
 	const creature = new SVGMagicCreatureCard(canvas, 0, 0, {
 		title: 'Jorf Leafmaster, Battle Mage',
 		cost: `${sym('2')}${sym('r')}${sym('g')}`,
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		flavorText: `"When the undead army of Grothlox attacked, we had to be quick!" - Jorf Leafmaster`,
 		credits: 'Bedacht door Els (Niet stelen a.u.b.)',
 	});
-	creature.rotate(20);
+	creature.rotate(45);
 
 	const instant = new SVGMagicInstantCard(canvas, 0, 0, {
 		title: 'Slap in the Face',
@@ -45,6 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		credits: 'A cool card made by Simon',
 	});
 
-	instant.move(200, 0);
-	instant.rotate(20);
+	instant.move(100, 0);
+	instant.rotate(45);
 });
