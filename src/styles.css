@@ -6,7 +6,7 @@
 }
 
 body {
-	background-color: #284f28;
+	background-color: #487755;
 }
 
 #canvas {
@@ -35,7 +35,7 @@ body {
 .credit {
 	font-size: 14px;
 	line-height: 18px;
-	color: #666;
+	color: #bbb;
 }
 
 .cost {

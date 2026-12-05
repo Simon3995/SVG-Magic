@@ -45,5 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		credits: 'A cool card made by Simon',
 	});
 
-	instant.move(800, 0);
+	instant.move(200, 0);
+	instant.rotate(20);
 });

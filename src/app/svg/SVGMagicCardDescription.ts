@@ -20,7 +20,8 @@ export default class SVGMagicCardDescription extends SVGObject {
 
 	private buildBackground(settings: CardSettings): void {
 		this.background = new SVGRect(this.groupElement, -270, 112, 542, 271);
-		this.setColor('#bbbbbb');
+		this.background.setCornerRadius(6);
+		this.setColor('#dddddd');
 	}
 
 	private buildDescription(settings: CardSettings): void {

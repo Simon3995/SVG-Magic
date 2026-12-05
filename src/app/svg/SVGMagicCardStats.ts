@@ -20,7 +20,7 @@ export default class SVGMagicCardStats extends SVGObject {
 
 	private buildBackground(): void {
 		this.background = new SVGBanner(this.groupElement, 180, 345, 105, 52);
-		this.setColor('#5aaffe');
+		this.setColor('#dddddd');
 	}
 
 	private buildTypeText(settings: CardSettings): void {
