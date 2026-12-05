@@ -14,6 +14,7 @@ export interface CardSettings {
 	title?: string;
 	cost?: string;
 	imageSrc?: string;
+	watermark?: string | null;
 	type?: string;
 	subtype?: string;
 	description?: string;
