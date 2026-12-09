@@ -6,6 +6,7 @@ import SVGMagicCardDescription from './SVGMagicCardDescription';
 import SVGMagicCardHeader from './SVGMagicCardHeader';
 import SVGMagicCardImage from './SVGMagicCardImage';
 import SVGMagicCardType from './SVGMagicCardType';
+import SVGMagicCardWatermark from './SVGMagicCardWatermark';
 
 export default class SVGMagicInstantCard extends SVGMagicCard {
 	protected background: SVGMagicCardBackground;
@@ -14,6 +15,7 @@ export default class SVGMagicInstantCard extends SVGMagicCard {
 	protected description: SVGMagicCardDescription;
 	protected credits: SVGMagicCardCredits;
 	protected image: SVGMagicCardImage;
+	protected watermark: SVGMagicCardWatermark;
 
 	constructor(parent: SVGElement, x: number, y: number, settings: CardSettings) {
 		super(parent, x, y);
@@ -24,5 +26,6 @@ export default class SVGMagicInstantCard extends SVGMagicCard {
 		this.description = new SVGMagicCardDescription(this.groupElement, 0, 0, settings);
 		this.credits = new SVGMagicCardCredits(this.groupElement, 0, 0, settings);
 		this.image = new SVGMagicCardImage(this.groupElement, 0, 0, settings);
+		this.watermark = new SVGMagicCardWatermark(this.groupElement, 0, 0, settings);
 	}
 }

@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	const instant = new SVGMagicInstantCard(canvas, 0, 0, {
 		title: 'Slap in the Face',
-		cost: `${sym('2')}${sym('u')}`,
+		cost: `${sym('c')}${sym('prb')}${sym('u')}`,
 		imageSrc: '/assets/test.jpg',
 		type: 'Instant',
 		description: `
