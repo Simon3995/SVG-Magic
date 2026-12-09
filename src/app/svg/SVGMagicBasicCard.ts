@@ -8,7 +8,7 @@ import SVGMagicCardImage from './SVGMagicCardImage';
 import SVGMagicCardType from './SVGMagicCardType';
 import SVGMagicCardWatermark from './SVGMagicCardWatermark';
 
-export default class SVGMagicInstantCard extends SVGMagicCard {
+class SVGMagicBasicCard extends SVGMagicCard {
 	protected background: SVGMagicCardBackground;
 	protected header: SVGMagicCardHeader;
 	protected type: SVGMagicCardType;
@@ -29,3 +29,9 @@ export default class SVGMagicInstantCard extends SVGMagicCard {
 		this.watermark = new SVGMagicCardWatermark(this.groupElement, 0, 0, settings);
 	}
 }
+
+export { SVGMagicBasicCard as SVGMagicInstantCard };
+export { SVGMagicBasicCard as SVGMagicSorceryCard };
+export { SVGMagicBasicCard as SVGMagicEnchantmentCard };
+export { SVGMagicBasicCard as SVGMagicArtifactCard };
+export { SVGMagicBasicCard as SVGMagicEquipmentCard };

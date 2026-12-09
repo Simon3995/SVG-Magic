@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import SVGMagicCreatureCard from './svg/SVGMagicCreatureCard';
 import { sym } from './util/symbols';
-import SVGMagicInstantCard from './svg/SVGMagicInstantCard';
+import { SVGMagicInstantCard } from './svg/SVGMagicBasicCard';
 
 @Component({
 	imports: [RouterOutlet],
