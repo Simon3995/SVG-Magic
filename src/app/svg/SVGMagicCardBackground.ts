@@ -9,20 +9,20 @@ export default class SVGMagicCardBackground extends SVGObject {
 	constructor(parent: SVGElement, x: number, y: number, settings: CardSettings) {
 		super(parent, x, y);
 
-		this.buildBackground();
+		this.buildBackground(settings);
 	}
 
 	setColor(color: string): void {
 		this.background?.setColor(color);
 	}
 
-	protected buildBackground() {
+	protected buildBackground(settings: CardSettings) {
 		this.border = new SVGRect(this.groupElement, -315, -440, 630, 880);
 		this.border.setCornerRadius(30);
 		this.border.setColor('#202020');
 
 		this.background = new SVGRect(this.groupElement, -295, -420, 590, 740);
 		this.background.setCornerRadius(10);
-		this.background.setColor('#4a72a3');
+		this.background.setColor(settings.color || '#666666');
 	}
 }

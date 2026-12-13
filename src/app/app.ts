@@ -38,9 +38,10 @@ document.addEventListener('DOMContentLoaded', () => {
 		title: 'Slap in the Face',
 		cost: `${sym('c')}${sym('prb')}${sym('u')}`,
 		imageSrc: '/assets/test.jpg',
-		type: 'Instant',
+		type: 'Enchantment',
+		subtype: 'Aura',
 		description: `
-			<p>Target player loses the game.
+			<p>Target player loses the game.</p>
 		`,
 		flavorText: "Aw fuck, I can't believe you've done this.",
 		credits: 'A cool card made by Simon',
@@ -48,4 +49,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	instant.move(100, 0);
 	instant.rotate(45);
+
+	const _frenkCard = new SVGMagicCreatureCard(canvas, 0, 0, {
+		title: 'Willem',
+		cost: `${sym('w')}`,
+		color: `#ffffff`,
+		type: 'Legendary Creature',
+		subtype: 'Human Noble',
+		stats: '0/1',
+		description: `
+			<p>Banding</p>
+		`,
+		flavorText: 'His song sparked fear in the hearts of many.',
+		credits: '(c) Beatrix',
+	});
 });

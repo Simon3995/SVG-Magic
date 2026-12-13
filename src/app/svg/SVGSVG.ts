@@ -17,7 +17,7 @@ export default class SVGSVG extends SVGObject {
 		this.svgElement.setAttribute('width', width.toString());
 		this.svgElement.setAttribute('height', height.toString());
 		this.svgElement.setAttribute('viewBox', `0 0 ${width} ${height}`);
-		this.svgElement.setAttribute('preserveAspectRatio', 'fit');
+		this.svgElement.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 		this.svgElement.setAttribute('overflow', 'visible');
 		this.groupElement.appendChild(this.svgElement);
 		this.loadSVG(src, fillColor);
@@ -35,7 +35,7 @@ export default class SVGSVG extends SVGObject {
 				this.embedSVG(svgText, fillColor);
 			})
 			.catch((error) => {
-				console.error('Bruh:', error);
+				console.warn(`Could not load SVG ${src}:`, error);
 			});
 	}
 
@@ -43,6 +43,14 @@ export default class SVGSVG extends SVGObject {
 		// parse fetched SVG text
 		const parser = new DOMParser();
 		const doc = parser.parseFromString(svgText, 'image/svg+xml');
+
+		// DOMParser returns a <parsererror> document on malformed input
+		const parserError = doc.querySelector('parsererror');
+		if (parserError) {
+			console.warn('Invalid SVG content:', parserError.textContent);
+			return;
+		}
+
 		const root = doc.documentElement as unknown as SVGSVGElement;
 
 		// copy all child nodes

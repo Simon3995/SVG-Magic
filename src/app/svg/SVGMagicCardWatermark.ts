@@ -8,11 +8,16 @@ export default class SVGMagicCardWatermark extends SVGMagicCard {
 	constructor(parent: SVGElement, x: number, y: number, settings: CardSettings) {
 		super(parent, x, y);
 
-		this.buildWatermark();
+		if (settings.watermark) this.buildWatermark(settings);
 	}
 
-	protected buildWatermark() {
-		const box: Rect = [-260, 120, 520, 280];
-		this.watermark = new SVGSVG(this.groupElement, '/assets/svg/boros.svg', ...box, '#00000020');
+	protected buildWatermark(settings: CardSettings): void {
+		const box: Rect = [-270, 112, 542, 271];
+		this.watermark = new SVGSVG(
+			this.groupElement,
+			`/assets/svg/${settings.watermark}.svg`,
+			...box,
+			'#00000020',
+		);
 	}
 }

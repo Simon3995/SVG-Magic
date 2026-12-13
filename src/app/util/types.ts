@@ -13,8 +13,9 @@ export type Rect = [number, number, number, number];
 export interface CardSettings {
 	title?: string;
 	cost?: string;
+	color?: string;
 	imageSrc?: string;
-	watermark?: string | null;
+	watermark?: string;
 	type?: string;
 	subtype?: string;
 	description?: string;
