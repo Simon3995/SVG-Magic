@@ -15,9 +15,13 @@ export default class SVGMagicCardWatermark extends SVGMagicCard {
 		const box: Rect = [-270, 112, 542, 271];
 		this.watermark = new SVGSVG(
 			this.groupElement,
-			`/assets/svg/${settings.watermark}.svg`,
+			`/assets/svg/${settings.watermark?.toLowerCase()}.svg`,
 			...box,
 			'#00000020',
 		);
+	}
+
+	setColor(color: string): void {
+		this.watermark?.setFillColor(color);
 	}
 }

@@ -2,6 +2,8 @@ import SVGObject from './SVGObject';
 
 export default class SVGSVG extends SVGObject {
 	protected readonly svgElement: SVGSVGElement;
+	private loaded: boolean = false;
+	private fillColor: string = '#000000';
 
 	constructor(
 		parent: SVGElement,
@@ -20,10 +22,11 @@ export default class SVGSVG extends SVGObject {
 		this.svgElement.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 		this.svgElement.setAttribute('overflow', 'visible');
 		this.groupElement.appendChild(this.svgElement);
-		this.loadSVG(src, fillColor);
+		this.fillColor = fillColor;
+		this.loadSVG(src);
 	}
 
-	loadSVG(src: string, fillColor: string): void {
+	loadSVG(src: string): void {
 		fetch(src)
 			.then((response) => {
 				if (!response.ok) {
@@ -32,14 +35,16 @@ export default class SVGSVG extends SVGObject {
 				return response.text();
 			})
 			.then((svgText) => {
-				this.embedSVG(svgText, fillColor);
+				this.embedSVG(svgText);
+				this.loaded = true;
+				this.applyFill(this.fillColor);
 			})
 			.catch((error) => {
 				console.warn(`Could not load SVG ${src}:`, error);
 			});
 	}
 
-	private embedSVG(svgText: string, fillColor: string): void {
+	private embedSVG(svgText: string): void {
 		// parse fetched SVG text
 		const parser = new DOMParser();
 		const doc = parser.parseFromString(svgText, 'image/svg+xml');
@@ -59,7 +64,7 @@ export default class SVGSVG extends SVGObject {
 		});
 
 		// apply fill color to all drawable elements
-		this.applyFill(fillColor);
+		this.applyFill(this.fillColor);
 
 		// optionally propagate the source viewBox so scaling is preserved
 		const viewBox = root.getAttribute('viewBox');
@@ -80,7 +85,8 @@ export default class SVGSVG extends SVGObject {
 	}
 
 	setFillColor(fillColor: string): void {
-		this.applyFill(fillColor);
+		this.fillColor = fillColor;
+		if (this.loaded) this.applyFill(fillColor);
 	}
 
 	setWidth(width: number): void {

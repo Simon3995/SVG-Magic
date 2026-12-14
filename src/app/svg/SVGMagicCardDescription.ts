@@ -30,7 +30,7 @@ export default class SVGMagicCardDescription extends SVGObject {
 			this.groupElement,
 			`
             <div class="carddesc">
-                ${settings.description || 'This card is without description.'}
+                ${settings.description || ''}
                 <p class="flavor">${settings.flavorText || ''}</p>
             </div>
         `,
