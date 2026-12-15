@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import SVGMagicBasicLandCard from '../svg/SVGMagicBasicLandCard';
+import SVGMagicBasicLandCard from '@shared/svg/SVGMagicBasicLandCard';
 
 @Component({
 	imports: [],
