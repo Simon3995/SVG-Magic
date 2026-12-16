@@ -1,7 +1,6 @@
 import Zoomer from '@alphanull/zoomer';
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import SVGMagicBasicLandCard from '@shared/svg/SVGMagicBasicLandCard';
-import svgPanZoom from 'svg-pan-zoom';
 
 @Component({
 	imports: [],
