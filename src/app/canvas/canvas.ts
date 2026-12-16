@@ -1,3 +1,4 @@
+import Zoomer from '@alphanull/zoomer';
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import SVGMagicBasicLandCard from '@shared/svg/SVGMagicBasicLandCard';
 import svgPanZoom from 'svg-pan-zoom';
@@ -12,15 +13,15 @@ export class Canvas implements AfterViewInit {
 	@ViewChild('canvas') svgRef!: ElementRef<SVGSVGElement>;
 
 	ngAfterViewInit(): void {
-		const _panZoom = svgPanZoom(this.svgRef.nativeElement, {
-			zoomEnabled: true,
-			controlIconsEnabled: true, // Set to true to show default control buttons
-			fit: true,
-			center: true,
-			minZoom: 0.1,
-			maxZoom: 10,
+		const canvas = this.svgRef.nativeElement;
+		const container = canvas.parentElement!;
+		const _zoomer = new Zoomer(canvas as unknown as HTMLElement, {
+			container: container,
+			fitContainer: 'contain',
+			boundsEnabled: false,
+			minScale: 0.1,
+			maxScale: 10,
 		});
-		const canvas = this.svgRef.nativeElement.firstChild as SVGElement;
 
 		const _plains = new SVGMagicBasicLandCard(canvas, -800, 0, {
 			title: 'Plains',
